@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     // 1. CONSTANTS & CONFIGURATION
-    const EMAIL = 'codex.tronix@gmail.com';
+    const EMAIL = 'ilokaharrisonarinze@gmail.com';
 
     const escapeHtml = (str) => {
         return (str || '')
@@ -11,7 +11,46 @@ document.addEventListener('DOMContentLoaded', () => {
             .replace(/'/g, "&#039;");
     };
 
-    // 2. NAVBAR SCROLL EFFECT
+    // 2. THEME PREFERENCE
+    const THEME_STORAGE_KEY = 'harrison-portfolio-theme';
+    const themeToggle = document.querySelector('[data-theme-toggle]');
+    let themePreference = document.documentElement.dataset.theme || 'light';
+
+    const applyTheme = () => {
+        const nextTheme = themePreference === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = themePreference;
+        if (themeToggle) {
+            themeToggle.setAttribute('aria-checked', String(themePreference === 'dark'));
+            themeToggle.setAttribute('aria-label', `Switch to ${nextTheme} mode`);
+            themeToggle.title = `Switch to ${nextTheme} mode`;
+            const icon = themeToggle.querySelector('i');
+            const label = themeToggle.querySelector('[data-theme-label]');
+            if (icon) icon.className = nextTheme === 'light' ? 'ri-sun-line' : 'ri-moon-line';
+            if (label) label.textContent = `Switch to ${nextTheme}`;
+        }
+    };
+
+    if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+            themePreference = themePreference === 'dark' ? 'light' : 'dark';
+            applyTheme();
+
+            try {
+                localStorage.setItem(THEME_STORAGE_KEY, themePreference);
+            } catch (error) {
+                console.error('Unable to save the theme preference.', error);
+            }
+        });
+    }
+
+    applyTheme();
+
+    const copyrightYear = document.getElementById('copyright-year');
+    if (copyrightYear) {
+        copyrightYear.textContent = String(new Date().getFullYear());
+    }
+
+    // 3. NAVBAR SCROLL EFFECT
     const header = document.getElementById('header');
     const handleScroll = () => {
         if (window.scrollY > 20) {
@@ -104,7 +143,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="modal-header">
                     <div class="modal-icon"><i class="ri-mail-send-fill"></i></div>
                     <h3 id="modal-heading">Get in Touch</h3>
-                    <p>Send a message directly to Harrison's inbox. I'll get back to you as soon as possible.</p>
+                    <p>Your message will be sent directly to ilokaharrisonarinze@gmail.com.</p>
                 </div>
 
                 <form class="quick-message-form" id="quick-message-form">
@@ -147,14 +186,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 position: fixed;
                 bottom: 24px;
                 right: 24px;
-                background: #0d1222;
-                color: #38bdf8;
-                border: 1px solid rgba(56, 189, 248, 0.3);
+                background: var(--bg-card);
+                color: var(--accent-secondary);
+                border: 1px solid var(--border-subtle);
                 padding: 12px 20px;
                 border-radius: 14px;
                 font-size: 0.9rem;
                 font-weight: 500;
-                box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+                box-shadow: var(--shadow-md);
                 z-index: 10000;
                 opacity: 0;
                 transform: translateY(20px);
@@ -173,7 +212,7 @@ document.addEventListener('DOMContentLoaded', () => {
             .contact-modal-overlay {
                 position: fixed;
                 inset: 0;
-                background: rgba(4, 7, 15, 0.82);
+                background: var(--modal-overlay);
                 backdrop-filter: blur(14px);
                 -webkit-backdrop-filter: blur(14px);
                 z-index: 9999;
@@ -192,17 +231,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
             /* Modal Card */
             .contact-modal-card {
-                background: linear-gradient(145deg, #0d1222, #141b34);
-                border: 1px solid rgba(255, 255, 255, 0.12);
+                background: var(--bg-card);
+                border: 1px solid var(--border-subtle);
                 border-radius: 24px;
                 width: 100%;
                 max-width: 450px;
                 padding: 34px 28px;
                 position: relative;
-                box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85);
+                box-shadow: var(--shadow-lg);
                 transform: scale(0.92);
                 transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-                color: #fff;
+                color: var(--text-primary);
             }
             .contact-modal-overlay.active .contact-modal-card {
                 transform: scale(1);
@@ -212,12 +251,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 position: absolute;
                 top: 18px;
                 right: 18px;
-                background: rgba(255, 255, 255, 0.05);
-                border: 1px solid rgba(255, 255, 255, 0.1);
+                background: var(--surface-muted);
+                border: 1px solid var(--border-subtle);
                 width: 36px;
                 height: 36px;
                 border-radius: 50%;
-                color: rgba(255,255,255,0.7);
+                color: var(--text-secondary);
                 font-size: 20px;
                 cursor: pointer;
                 display: flex;
@@ -226,9 +265,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 transition: 0.2s;
             }
             .modal-close-btn:hover {
-                color: #fff;
-                background: rgba(255, 255, 255, 0.15);
-                border-color: #fff;
+                color: var(--text-primary);
+                background: var(--surface-hover);
+                border-color: var(--border-hover);
             }
 
             .modal-header {
@@ -239,24 +278,24 @@ document.addEventListener('DOMContentLoaded', () => {
                 width: 52px;
                 height: 52px;
                 border-radius: 16px;
-                background: rgba(139, 92, 246, 0.15);
-                border: 1px solid rgba(139, 92, 246, 0.3);
+                background: var(--accent-soft);
+                border: 1px solid var(--accent-border);
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 font-size: 24px;
-                color: #c4b5fd;
+                color: var(--accent-secondary);
                 margin: 0 auto 12px;
             }
             .modal-header h3 {
-                font-family: 'Outfit', sans-serif;
+                font-family: var(--font-heading);
                 font-size: 1.45rem;
                 font-weight: 700;
                 margin-bottom: 6px;
             }
             .modal-header p {
                 font-size: 0.88rem;
-                color: #94a3b8;
+                color: var(--text-secondary);
                 line-height: 1.5;
             }
 
@@ -274,17 +313,17 @@ document.addEventListener('DOMContentLoaded', () => {
             .input-group label {
                 font-size: 0.8rem;
                 font-weight: 600;
-                color: #cbd5e1;
+                color: var(--text-secondary);
                 letter-spacing: 0.5px;
             }
             .quick-message-form input,
             .quick-message-form textarea {
                 width: 100%;
-                background: rgba(5, 8, 15, 0.6);
-                border: 1px solid rgba(255, 255, 255, 0.1);
+                background: var(--bg-secondary);
+                border: 1px solid var(--border-subtle);
                 padding: 12px 16px;
                 border-radius: 12px;
-                color: #fff;
+                color: var(--text-primary);
                 font-size: 0.92rem;
                 outline: none;
                 font-family: inherit;
@@ -292,14 +331,14 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             .quick-message-form input:focus,
             .quick-message-form textarea:focus {
-                border-color: #8b5cf6;
-                background: rgba(5, 8, 15, 0.85);
-                box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+                border-color: var(--accent-primary);
+                background: var(--bg-secondary);
+                box-shadow: 0 0 0 3px var(--accent-soft);
             }
             .send-msg-btn {
                 margin-top: 8px;
-                background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%);
-                color: #fff;
+                background: var(--accent-primary);
+                color: var(--button-text);
                 border: none;
                 padding: 14px;
                 border-radius: 12px;
@@ -311,11 +350,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 align-items: center;
                 justify-content: center;
                 gap: 8px;
-                box-shadow: 0 4px 15px rgba(139, 92, 246, 0.35);
+                box-shadow: var(--shadow-accent);
             }
             .send-msg-btn:hover {
                 transform: translateY(-2px);
-                box-shadow: 0 6px 20px rgba(139, 92, 246, 0.5);
+                box-shadow: var(--shadow-accent-hover);
             }
             .send-msg-btn:disabled {
                 opacity: 0.7;
@@ -333,22 +372,22 @@ document.addEventListener('DOMContentLoaded', () => {
                 margin-bottom: 12px;
             }
             .send-success-box h4 {
-                font-family: 'Outfit', sans-serif;
+                font-family: var(--font-heading);
                 font-size: 1.35rem;
                 font-weight: 700;
-                color: #fff;
+                color: var(--text-primary);
                 margin-bottom: 8px;
             }
             .send-success-box p {
                 font-size: 0.9rem;
-                color: #94a3b8;
+                color: var(--text-secondary);
                 line-height: 1.6;
                 margin-bottom: 24px;
             }
             .send-another-btn {
-                background: rgba(255, 255, 255, 0.05);
-                color: #38bdf8;
-                border: 1px solid rgba(56, 189, 248, 0.3);
+                background: var(--surface-muted);
+                color: var(--accent-secondary);
+                border: 1px solid var(--accent-border);
                 padding: 11px 22px;
                 border-radius: 999px;
                 font-size: 0.88rem;
@@ -360,8 +399,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 gap: 8px;
             }
             .send-another-btn:hover {
-                background: rgba(56, 189, 248, 0.15);
-                border-color: #38bdf8;
+                background: var(--accent-soft);
+                border-color: var(--accent-secondary);
                 transform: translateY(-2px);
             }
         `;
@@ -443,9 +482,11 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
+    const formsWithSubmitHandler = new WeakSet();
     const attachQuickFormSubmit = () => {
         const quickForm = document.getElementById('quick-message-form');
-        if (!quickForm) return;
+        if (!quickForm || formsWithSubmitHandler.has(quickForm)) return;
+        formsWithSubmitHandler.add(quickForm);
 
         quickForm.addEventListener('submit', (e) => {
             e.preventDefault();
@@ -478,25 +519,37 @@ document.addEventListener('DOMContentLoaded', () => {
                     message: msg,
                     _subject: `New Portfolio Contact from ${name}`
                 })
-            }).then(() => {
+            }).then(async (response) => {
+                if (!response.ok) {
+                    throw new Error(`Contact request failed with status ${response.status}.`);
+                }
+
+                const result = await response.json();
+                if (result.success !== true && result.success !== 'true') {
+                    throw new Error(result.message || 'The contact service rejected the message.');
+                }
+
                 showToast('Message delivered successfully!');
-            }).catch(() => {
-                showToast('Message sent!');
-            }).finally(() => {
                 quickForm.innerHTML = `
                     <div class="send-success-box">
                         <div class="success-icon"><i class="ri-checkbox-circle-fill"></i></div>
                         <h4>Message Sent!</h4>
-                        <p>Thank you, <strong>${escapeHtml(name)}</strong>. Your message has been sent directly to Harrison's Gmail inbox.</p>
+                        <p>Thank you, <strong>${escapeHtml(name)}</strong>. Your message has been sent directly to ilokaharrisonarinze@gmail.com.</p>
                         <button id="send-another-btn" class="send-another-btn" type="button">
                             <i class="ri-refresh-line"></i> Send Another Message
                         </button>
                     </div>
                 `;
-
                 document.getElementById('send-another-btn')?.addEventListener('click', () => {
                     resetQuickForm();
                 });
+            }).catch((error) => {
+                console.error('Unable to send contact message.', error);
+                showToast('Unable to send message. Please try again.');
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="ri-send-plane-fill"></i> Send Message';
+                }
             });
         });
     };

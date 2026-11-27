@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
@@ -7,8 +7,10 @@
     <title>Portfolio & Projects | Harrison Arinze</title>
     <meta name="description"
         content="Explore featured projects and technical skills built by Harrison Arinze, Frontend Web Developer.">
+    <script src="js/theme-init.js"></script>
     <link rel="stylesheet" href="styles/style.css">
     <link rel="stylesheet" href="styles/portfolio.css">
+    <link rel="stylesheet" href="styles/editorial.css">
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
     <link rel="icon" href="images/icon.png">
 </head>
@@ -18,34 +20,31 @@
     <!-- Unified Navigation Header -->
     <header class="header" id="header">
         <div class="nav-container">
-            <a href="index.html" class="brand-logo">
-                HARRISON <span>ARINZE</span>
-                <span class="brand-badge">DEV</span>
-            </a>
+            <a href="index.html" class="brand-logo editorial-brand" aria-label="codex.dev home">Harrison Arinze</a>
 
             <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Navigation" aria-expanded="false">
                 <i class="ri-menu-4-line" id="nav-icon"></i>
             </button>
 
             <nav class="nav-menu" id="nav-menu">
-                <a href="index.html" class="nav-link">
-                    <i class="ri-home-5-line"></i> Home
-                </a>
-                <a href="portfolio.html" class="nav-link active">
-                    <i class="ri-folder-user-line"></i> Portfolio
-                </a>
-                <a href="resume.html" class="nav-link">
-                    <i class="ri-file-text-line"></i> Resume
-                </a>
-                <a href="mailto:codex.tronix@gmail.com" class="nav-link email-trigger">
-                    <i class="ri-mail-send-line"></i> Contact
-                </a>
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="portfolio.html" class="nav-link">Portfolio</a>
+                <a href="resume.html" class="nav-link">Resume</a>
+                <button class="theme-toggle" type="button" role="switch" aria-checked="false"
+                    aria-label="Switch to dark mode" data-theme-toggle>
+                    <span class="theme-toggle-track" aria-hidden="true"><span></span></span>
+                    <i class="ri-moon-line" aria-hidden="true"></i>
+                    <span data-theme-label>Switch to dark</span>
+                </button>
+                <a href="mailto:ilokaharrisonarinze@gmail.com"
+                    class="nav-link email-trigger mobile-contact-link">Contact</a>
             </nav>
 
             <div class="nav-actions">
-                <a href="mailto:codex.tronix@gmail.com" class="btn btn-primary btn-contact-nav email-trigger">
-                    <span>Let's Talk</span>
-                    <i class="ri-arrow-right-up-line"></i>
+                <a href="mailto:ilokaharrisonarinze@gmail.com"
+                    class="btn btn-primary btn-contact-nav email-trigger">
+                    <span>Contact</span>
+                    <i class="ri-arrow-right-up-line" aria-hidden="true"></i>
                 </a>
             </div>
         </div>
@@ -284,7 +283,7 @@
                 <h3>Want to collaborate on your next project?</h3>
                 <p>I'm always excited to explore new challenges and build intuitive user experiences.</p>
                 <div class="btn-group" style="justify-content: center;">
-                    <a href="mailto:codex.tronix@gmail.com" class="btn btn-primary email-trigger">
+                    <a href="mailto:ilokaharrisonarinze@gmail.com" class="btn btn-primary email-trigger">
                         <i class="ri-mail-send-fill"></i>
                         <span>Start a Conversation</span>
                     </a>
@@ -301,32 +300,31 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-top">
-                <a href="index.html" class="brand-logo">
-                    HARRISON <span>ARINZE</span>
-                </a>
+                <a href="index.html" class="brand-logo editorial-brand">codex.dev</a>
 
                 <div class="footer-socials">
-                    <a href="mailto:codex.tronix@gmail.com" title="Email Direct" class="social-btn email-trigger">
-                        <i class="ri-mail-line"></i>
+                    <a href="mailto:ilokaharrisonarinze@gmail.com" title="Email" class="social-btn email-trigger">
+                        <i class="ri-mail-line" aria-hidden="true"></i>
                     </a>
                     <a href="https://github.com/codex-dev101" title="GitHub" target="_blank" rel="noopener noreferrer"
                         class="social-btn">
                         <i class="ri-github-line"></i>
                     </a>
-                    <a href="https://www.linkedin.com/in/web-plum-29834b421?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                    <a href="https://www.linkedin.com/in/codex-dev"
                         title="LinkedIn" target="_blank" rel="noopener noreferrer" class="social-btn">
                         <i class="ri-linkedin-line"></i>
                     </a>
-                    <a href="https://tiktok.com/@codewithme8" title="TikTok" target="_blank" rel="noopener noreferrer"
+                    <a href="https://www.instagram.com/onlyoneasha/" title="Instagram @onlyoneasha"
+                        aria-label="Instagram @onlyoneasha" target="_blank" rel="noopener noreferrer"
                         class="social-btn">
-                        <i class="ri-tiktok-line"></i>
+                        <i class="ri-instagram-line" aria-hidden="true"></i>
                     </a>
                 </div>
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2026 Harrison Arinze. All rights reserved.</p>
-                <p>Designed & Built with <span style="color: #f43f5e;">HTML</span> and modern CSS.</p>
+                <p>&copy; <span id="copyright-year">2026</span> Harrison Arinze</p>
+                <p><a href="index.html">Home</a> · <a href="resume.html">Resume</a></p>
             </div>
         </div>
     </footer>
