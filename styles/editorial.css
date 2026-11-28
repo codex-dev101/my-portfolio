@@ -217,8 +217,12 @@ body::before {
 }
 
 .eyebrow span {
+    display: inline-block;
     padding-inline: 3px;
-    color: var(--accent-primary);
+    color: var(--text-primary);
+    font-size: 1.3em;
+    font-weight: 800;
+    vertical-align: -0.05em;
 }
 
 .editorial-hero h1 {
@@ -437,8 +441,6 @@ body::before {
 
 .about-section {
     padding: clamp(52px, 7vw, 82px) 0;
-    border-top: 1px solid var(--border-subtle);
-    border-bottom: 1px solid var(--border-subtle);
 }
 
 .about-grid {
@@ -540,7 +542,6 @@ body::before {
 
 .editorial-footer {
     padding: 28px 0 22px;
-    border-top: 1px solid var(--border-subtle);
 }
 
 .footer-main,
@@ -552,6 +553,7 @@ body::before {
 }
 
 .footer-main {
+    justify-content: center;
     padding-bottom: 24px;
 }
 
@@ -576,7 +578,6 @@ body::before {
 .footer-bottom {
     justify-content: center;
     padding-top: 16px;
-    border-top: 1px solid var(--border-subtle);
     text-align: center;
 }
 
@@ -814,7 +815,7 @@ body::before {
     }
 
     .footer-main {
-        align-items: flex-start;
+        align-items: center;
         flex-direction: column;
     }
 

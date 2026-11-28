@@ -133,7 +133,6 @@ a.contact-pill:hover {
     margin-bottom: 28px;
     color: var(--text-primary);
     padding-bottom: 16px;
-    border-bottom: 1px solid var(--border-subtle);
 }
 
 .resume-section-title i {
@@ -318,7 +317,8 @@ a.contact-pill:hover {
     }
 
     .resume-name-row .resume-location {
-        align-self: flex-end;
+        align-self: flex-start;
+        margin-left: 0;
     }
 }
 

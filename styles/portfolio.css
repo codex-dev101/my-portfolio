@@ -158,7 +158,6 @@
     align-items: center;
     gap: 12px;
     padding-top: 18px;
-    border-top: 1px solid var(--border-subtle);
 }
 
 .project-btn {
@@ -201,7 +200,6 @@
 /* Skills Section Overhaul */
 .skills-showcase {
     padding: 60px 0 80px;
-    border-top: 1px solid var(--border-subtle);
 }
 
 .skills-category-grid {
