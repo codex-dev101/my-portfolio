@@ -925,7 +925,7 @@ button, input, textarea {
 .footer-top {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     flex-wrap: wrap;
     gap: 25px;
     padding-bottom: 35px;
@@ -942,7 +942,7 @@ button, input, textarea {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-left: auto;
+    margin-inline: auto;
 }
 
 .social-btn {

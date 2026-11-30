@@ -560,6 +560,7 @@ body::before {
 .footer-links {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
     gap: clamp(14px, 2.5vw, 28px);
 }
 
