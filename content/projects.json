@@ -44,6 +44,14 @@
       "liveUrl": "https://eddietrucks.vercel.app",
       "sourceUrl": "https://github.com/codex-dev101/truck-selling",
       "featured": true
+    },
+    {
+      "featured": true,
+      "title": "vscode extension",
+      "category": "coding assistant",
+      "icon": "ri-assistant-line",
+      "description": "An AI coding assistant for developers",
+      "liveUrl": "https://marketplace.visualstudio.com/items?itemName=HarryTech.harrytech-ai"
     }
   ]
 }
