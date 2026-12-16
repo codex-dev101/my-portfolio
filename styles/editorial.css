@@ -334,6 +334,12 @@ body::before {
     gap: 18px;
 }
 
+.project-load-notice {
+    grid-column: 1 / -1;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+}
+
 .editorial-project-card {
     min-width: 0;
     display: flex;

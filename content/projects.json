@@ -1,0 +1,49 @@
+{
+  "projects": [
+    {
+      "title": "To-do App",
+      "category": "Productivity",
+      "description": "A simple place to organize tasks and keep everyday plans moving.",
+      "icon": "ri-checkbox-circle-line",
+      "liveUrl": "https://codex-dev101.github.io/todo-app/",
+      "sourceUrl": "https://github.com/codex-dev101/todo-app",
+      "featured": true
+    },
+    {
+      "title": "Weather App",
+      "category": "Weather",
+      "description": "A city weather dashboard with current conditions and forecast details.",
+      "icon": "ri-sun-cloudy-line",
+      "liveUrl": "https://codex-dev101.github.io/myweather/",
+      "sourceUrl": "https://github.com/codex-dev101/.weather",
+      "featured": true
+    },
+    {
+      "title": "Guess the Number Gaming App",
+      "category": "Browser Game",
+      "description": "A number-guessing game built around clues, attempts and score tracking.",
+      "icon": "ri-gamepad-line",
+      "liveUrl": "https://codex-dev101.github.io/guess-my-number/",
+      "sourceUrl": "https://github.com/codex-dev101/guess-my-number",
+      "featured": true
+    },
+    {
+      "title": "Smart CBT Examination App",
+      "category": "Education",
+      "description": "A computer-based examination app for taking tests and reviewing scores.",
+      "icon": "ri-book-open-line",
+      "liveUrl": "https://devclubcbt.vercel.app",
+      "sourceUrl": "https://github.com/codex-dev101/dev-club-project",
+      "featured": true
+    },
+    {
+      "title": "Truck Selling Business Website",
+      "category": "Business Website",
+      "description": "A business website for exploring truck sales and rental options.",
+      "icon": "ri-truck-line",
+      "liveUrl": "https://eddietrucks.vercel.app",
+      "sourceUrl": "https://github.com/codex-dev101/truck-selling",
+      "featured": true
+    }
+  ]
+}

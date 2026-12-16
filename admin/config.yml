@@ -1,0 +1,61 @@
+backend:
+  name: turbo-github
+  turbo_site_id: c1267c19-f95b-4794-9480-d5d4b895d971
+  branch: main
+
+media_folder: images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: portfolio
+    label: Portfolio
+    files:
+      - name: projects
+        label: Projects
+        file: content/projects.json
+        fields:
+          - label: Projects
+            name: projects
+            widget: list
+            summary: '{{fields.title}} - {{fields.category}}'
+            fields:
+              - label: Project title
+                name: title
+                widget: string
+              - label: Category
+                name: category
+                widget: string
+              - label: Description
+                name: description
+                widget: text
+              - label: Icon
+                name: icon
+                widget: select
+                options:
+                  - label: Productivity
+                    value: ri-checkbox-circle-line
+                  - label: Weather
+                    value: ri-sun-cloudy-line
+                  - label: Game
+                    value: ri-gamepad-line
+                  - label: Education
+                    value: ri-book-open-line
+                  - label: Business
+                    value: ri-truck-line
+              - label: Live project URL
+                name: liveUrl
+                widget: string
+                pattern:
+                  - '^https?://.+'
+                  - Enter a valid HTTP or HTTPS URL.
+              - label: Source code URL
+                name: sourceUrl
+                widget: string
+                required: false
+                pattern:
+                  - '^$|^https?://.+'
+                  - Enter a valid HTTP or HTTPS URL, or leave this empty.
+              - label: Show on homepage
+                name: featured
+                widget: boolean
+                default: true
