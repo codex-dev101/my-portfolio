@@ -11,3 +11,9 @@ The editor is available at `/admin/`. It uses Decap CMS with the Decap Turbo Git
 5. Deploy the change to Vercel, then open the production site at `/admin/` and sign in with Turbo.
 
 The editor currently manages the project cards shown on the homepage and portfolio page. Reorder projects in the editor to change their display order, and use **Show on homepage** to control which ones appear in the featured section.
+
+## Deployment validation
+
+Vercel runs `node scripts/validate-projects.mjs` before publishing the static site. Invalid project data or icon choices that do not match the renderer fail the build, leaving the last successful deployment live. Check the Vercel build log for the validation error, correct the CMS content, and save again.
+
+When adding an icon option, add the same icon to `js/project-data.mjs` and `admin/config.yml`. The validation checks that both lists match.
