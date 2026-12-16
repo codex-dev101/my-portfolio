@@ -42,7 +42,7 @@ collections:
                     value: ri-book-open-line
                   - label: Business
                     value: ri-truck-line-
-                     label: Assistant
+                  - label: Assistant
                     value: ri-assistant-line
               - label: Live project URL
                 name: liveUrl
