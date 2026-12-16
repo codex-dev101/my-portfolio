@@ -41,9 +41,9 @@ collections:
                   - label: Education
                     value: ri-book-open-line
                   - label: Business
-                    value: ri-truck-line-
+                    value: ri-truck-line
                   - label: Assistant
-                    value: ri-assistant-line
+                    value: ri-code-s-slash-fill
               - label: Live project URL
                 name: liveUrl
                 widget: string

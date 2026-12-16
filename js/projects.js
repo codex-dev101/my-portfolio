@@ -1,10 +1,4 @@
-const projectIcons = new Set([
-    'ri-checkbox-circle-line',
-    'ri-sun-cloudy-line',
-    'ri-gamepad-line',
-    'ri-book-open-line',
-    'ri-truck-line',
-]);
+const projectIconPattern = /^ri-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 const createElement = (tagName, className, text) => {
     const element = document.createElement(tagName);
@@ -53,7 +47,7 @@ const validateProjects = (data) => {
             throw new Error(`Project ${item} is missing a title, category, or description.`);
         }
 
-        if (!projectIcons.has(project.icon)) {
+        if (typeof project.icon !== 'string' || !projectIconPattern.test(project.icon)) {
             throw new Error(`Project ${item} has an unsupported icon.`);
         }
 
@@ -156,7 +150,7 @@ const loadProjects = async () => {
     }
 
     try {
-        const response = await fetch(new URL('../content/projects.json', import.meta.url));
+        const response = await fetch(new URL('../content/projects.json', import.meta.url), { cache: 'no-store' });
 
         if (!response.ok) {
             throw new Error(`Project content request failed with status ${response.status}.`);
