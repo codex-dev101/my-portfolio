@@ -50,8 +50,9 @@
       "title": "vscode extension",
       "category": "coding assistant",
       "icon": "ri-code-s-slash-fill",
-      "description": "An AI coding assistant for developers\nHelps developers with their code, beginner friendly, easy to use.",
-      "liveUrl": "https://marketplace.visualstudio.com/items?itemName=HarryTech.harrytech-ai"
+      "description": " An AI-powered coding assistant designed to make development smarter, faster, and easier. ",
+      "liveUrl": "https://marketplace.visualstudio.com/items?itemName=HarryTech.harrytech-ai",
+      "sourceUrl": "https://github.com/codex-dev101/harrytech-ai"
     }
   ]
 }
