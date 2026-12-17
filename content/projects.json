@@ -37,6 +37,15 @@
       "featured": true
     },
     {
+      "featured": true,
+      "title": "HarryTech AI",
+      "category": "coding assistant",
+      "icon": "ri-code-s-slash-fill",
+      "description": " An AI-powered coding assistant designed to make development smarter, faster, and easier. ",
+      "liveUrl": "https://marketplace.visualstudio.com/items?itemName=HarryTech.harrytech-ai",
+      "sourceUrl": "https://github.com/codex-dev101/harrytech-ai"
+    },
+    {
       "title": "Truck Selling Business Website",
       "category": "Business Website",
       "description": "A business website for exploring truck sales and rental options.",
@@ -44,15 +53,6 @@
       "liveUrl": "https://eddietrucks.vercel.app",
       "sourceUrl": "https://github.com/codex-dev101/truck-selling",
       "featured": true
-    },
-    {
-      "featured": true,
-      "title": "vscode extension",
-      "category": "coding assistant",
-      "icon": "ri-code-s-slash-fill",
-      "description": " An AI-powered coding assistant designed to make development smarter, faster, and easier. ",
-      "liveUrl": "https://marketplace.visualstudio.com/items?itemName=HarryTech.harrytech-ai",
-      "sourceUrl": "https://github.com/codex-dev101/harrytech-ai"
     }
   ]
 }
